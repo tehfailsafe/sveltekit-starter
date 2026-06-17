@@ -3,13 +3,13 @@
 	import { count, increment } from '$lib/stores/store';
 </script>
 
-<div class="container mx-auto">
-	<h1 class="text-3xl font-bold leading-tight tracking-tight">Welcome to SupaSvelte</h1>
-	<Button variant="secondary" on:click={increment}>Clicked: {$count}</Button>
-	<Button variant="ghost" on:click={increment}>Clicked: {$count}</Button>
-	<Button variant="outline" on:click={increment}>Clicked: {$count}</Button>
-	<Button on:click={increment}>Clicked: {$count}</Button>
-</div>
-<div class="container max-w-xl mx-auto">
-	<Button href="/payment">Buy Now</Button>
+<div class="w-2/3 mx-auto">
+	<div
+		class="flex flex-col items-center p-12 border border-gray-200 rounded-sm dark:border-gray-800"
+	>
+		<h1 class="text-4xl font-bold">ComicLister v0.1</h1>
+		<div class="text-base">Manage your comics with AI</div>
+
+		<Button href="add-comics">Get Started</Button>
+	</div>
 </div>

@@ -1,41 +1,43 @@
 import openai from '$lib/openai';
 ('');
-export const gptFunction = async (prompt) => {
-	const comicDetection = await openai.chat.completions.create({
-		model: 'gpt-4-vision-preview',
-		max_tokens: 300,
-		temperature: 0.2,
-		messages: [
-			{
-				role: 'system',
-				content:
-					'You are a comic book store owner, answer breifly but provide context about what is on the cover, including the title and issue number, and any type of story arc, crossover, etc'
-			},
-			{
-				role: 'user',
-				content: [
-					{
-						type: 'text',
-						text: 'What is this comic book? Please provide the name and issue number'
-					},
-					{
-						type: 'image_url',
-						image_url: {
-							// url: 'https://i5.walmartimages.com/seo/Amazing-Spider-Man-300-Facsimile-Edition_ac7746a7-2dc6-427e-b44a-bf84e332f70a.0a8f096a61079e69f89b0c166cd58231.jpeg?odnHeight=640&odnWidth=640&odnBg=FFFFFF'
-							url: 'https://m.media-amazon.com/images/I/51vJSf0aGIL.jpg',
-							detail: 'low'
-						}
-					}
-				]
-			}
-		]
-	});
+export const gptFunction = async (image) => {
+	let estimatedSizeInBytes = (image.length * 6) / 8;
+	let sizeInMB = estimatedSizeInBytes / 1024 / 1024;
 
-	const comicPrediction = comicDetection.choices[0].message;
-	console.log(comicPrediction);
+	// const comicDetection = await openai.chat.completions.create({
+	// 	model: 'gpt-4-vision-preview',
+	// 	max_tokens: 300,
+	// 	temperature: 0.2,
+	// 	messages: [
+	// 		{
+	// 			role: 'system',
+	// 			content:
+	// 				'You are a comic book store owner, provide breif context about the comic book, including the title and issue number, and any type of story arc, crossover, first appearances, etc'
+	// 		},
+	// 		{
+	// 			role: 'user',
+	// 			content: [
+	// 				{
+	// 					type: 'text',
+	// 					text: 'What is this comic book? Please provide the name and issue number'
+	// 				},
+	// 				{
+	// 					type: 'image_url',
+	// 					image_url: {
+	// 						url: `${image}`,
+	// 						detail: 'low'
+	// 					}
+	// 				}
+	// 			]
+	// 		}
+	// 	]
+	// });
+
+	// const comicPrediction = comicDetection.choices[0].message;
+	// console.log('COMIC PREDICTION', comicPrediction);
 
 	const response = await openai.chat.completions.create({
-		model: 'gpt-4-1106-preview',
+		model: 'gpt-3.5-turbo-1106',
 		messages: [
 			{
 				role: 'system',
@@ -44,7 +46,9 @@ export const gptFunction = async (prompt) => {
 			},
 			{
 				role: 'user',
-				content: comicPrediction.content
+				content:
+					'This comic book is Amazing spider-man #300 by Todd Mcfarlane, first appearance of Venom, published in 1988'
+				// content: comicPrediction.content
 			}
 		],
 		tools: [
@@ -83,8 +87,6 @@ export const gptFunction = async (prompt) => {
 			}
 		]
 	});
-
-	console.log(response.choices[0].message.tool_calls[0]);
 
 	return response.choices[0];
 };

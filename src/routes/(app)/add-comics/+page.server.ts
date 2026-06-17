@@ -1,17 +1,14 @@
 import openai from '$lib/openai';
 import { gptFunction } from './gptFunction';
 
-const get_owners = (industry: string, location: string) => {
-	console.log(`finding owners from ${industry} in ${location}`);
-};
-
 export const actions = {
 	create: async ({ request }) => {
 		const formData = await request.formData();
-		const prompt = formData.get('prompt');
-		if (!prompt) return { success: false, data: { message: 'No prompt provided' } };
+		const image = formData.get('image');
+		console.log('FILE: ', image);
+		if (!image) return { success: false, data: { message: 'No image provided' } };
 
-		const choice = await gptFunction(prompt);
+		// const choice = await gptFunction(prompt);
 
 		// if (choice.finish_reason === 'tool_calls') {
 		// 	choice.message.tool_calls?.forEach((tool_call) => {
@@ -24,6 +21,6 @@ export const actions = {
 		// 	});
 		// }
 
-		return { success: true, data: { choice } };
+		return { success: true };
 	}
 };
