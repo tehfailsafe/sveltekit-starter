@@ -1,6 +1,8 @@
 <script>
 	import Button from '$lib/components/ui/button/button.svelte';
 	import { countStore } from '$lib/stores/CountStore.svelte';
+
+	console.log('countStore', countStore);
 </script>
 
 <div class="container">
@@ -8,7 +10,7 @@
 	<p>A boilerplate for SvelteKit 2.0 using Svelte 5 preview</p>
 
 	<div class="flex flex-col gap-4 py-12">
-		<div class="text-lg">Store value, pulled from Supabase DB: {countStore.count.value}</div>
+		<div class="text-lg">Store value, pulled from Supabase DB: {countStore.count?.value}</div>
 		<Button variant="secondary" on:click={countStore.increment}>Increment</Button>
 	</div>
 	<h1>Other links:</h1>
